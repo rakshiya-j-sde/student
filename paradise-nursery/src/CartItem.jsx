@@ -1,6 +1,6 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { clearCart, removeItem, updateQuantity } from "./CartSlice.js";
+import { clearCart, removeItem, updateQuantity } from "./CartSlice.jsx";
 
 export default function CartItem() {
   const dispatch = useDispatch();

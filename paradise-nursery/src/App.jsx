@@ -1,49 +1,74 @@
-import React from "react";
-import { useSelector } from "react-redux";
-import AboutUs from "./AboutUs.jsx";
+import React, { useState } from "react";
 import ProductList from "./ProductList.jsx";
-import CartItem from "./CartItem.jsx";
 
 export default function App() {
-  const count = useSelector(state => state.cart.items.reduce((sum, item) => sum + item.quantity, 0));
+
+  const [showProductList, setShowProductList] = useState(false);
+
+  const handleGetStartedClick = () => {
+    setShowProductList(true);
+  };
+
+  const handleHomeClick = () => {
+    setShowProductList(false);
+  };
 
   return (
-    <div className="site-shell">
-      <div className="announcement">A little more green, a little more joy. Free delivery on every order.</div>
-      <header className="site-header">
-        <a className="brand" href="#home"><span className="brand-mark">✿</span><span>paradise<span className="brand-light"> nursery</span></span></a>
-        <nav className="main-nav">
-          <a href="#home">Home</a>
-          <a href="#about">Our story</a>
-          <a href="#plants">Shop plants</a>
-        </nav>
-        <a className="cart-link" href="#cart">Cart <span>{count}</span></a>
-      </header>
 
-      <main>
-        <section className="hero" id="home">
-          <div className="hero-content">
-            <div className="hero-kicker">GROW SOMETHING GOOD</div>
-            <h1>Bring the<br /><em>outside</em> in.</h1>
-            <p>Thoughtful plants for happier homes, calmer corners and everyday moments of green.</p>
-            <a href="#plants" className="button button-light">Explore the collection <span>→</span></a>
-          </div>
-          <div className="hero-note"><span>01 / 06</span><span>MAKE ROOM FOR NATURE</span></div>
-        </section>
+    <div className="app-container">
 
-        <div className="benefit-strip">
-          <span>✦ Easy-care favourites</span><span>✦ Plants for every space</span><span>✦ Packed with care</span>
+      {!showProductList ? (
+
+        <div
+          className="landing-page"
+          style={{
+            minHeight: "100vh",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            textAlign: "center",
+            backgroundImage:
+              "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            color: "white",
+            padding: "30px"
+          }}
+        >
+
+          <h1 style={{ fontSize: "48px", marginBottom: "20px" }}>
+            Welcome to Paradise Nursery
+          </h1>
+
+          <p style={{ fontSize: "20px", marginBottom: "30px" }}>
+            Discover beautiful plants and bring nature into your home.
+          </p>
+
+          <button
+            onClick={handleGetStartedClick}
+            style={{
+              padding: "15px 35px",
+              fontSize: "18px",
+              backgroundColor: "#2e7d32",
+              color: "white",
+              border: "none",
+              borderRadius: "8px",
+              cursor: "pointer"
+            }}
+          >
+            Get Started
+          </button>
+
         </div>
-        <AboutUs />
-        <ProductList />
-        <CartItem />
-      </main>
 
-      <footer className="site-footer">
-        <a className="brand footer-brand" href="#home"><span className="brand-mark">✿</span><span>paradise<span className="brand-light"> nursery</span></span></a>
-        <p>Grow a little happiness every day.</p>
-        <span>© 2026 Paradise Nursery</span>
-      </footer>
+      ) : (
+
+        <ProductList onHomeClick={handleHomeClick} />
+
+      )}
+
     </div>
+
   );
 }
